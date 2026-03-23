@@ -1,0 +1,147 @@
+@import "tailwindcss";
+
+@theme {
+  --color-galaxy-950: #05070a;
+  --color-galaxy-900: #0a0f1e;
+  --color-galaxy-800: #161b33;
+  --color-galaxy-700: #2563eb;
+  --color-galaxy-600: #7c3aed;
+  --color-galaxy-500: #c026d3;
+  --color-galaxy-400: #f472b6;
+  --color-galaxy-300: #fb7185;
+  --color-galaxy-200: #e5e7eb;
+  --color-galaxy-100: #f3f4f6;
+  --color-galaxy-50: #f9fafb;
+
+  --color-honey-50: #fffbeb;
+  --color-honey-100: #fef3c7;
+  --color-honey-200: #fde68a;
+  --color-honey-300: #fcd34d;
+  --color-honey-400: #fbbf24;
+  --color-honey-500: #f59e0b;
+  --color-honey-600: #d97706;
+  --color-honey-700: #b45309;
+  --color-honey-800: #92400e;
+  --color-honey-950: #451a03;
+
+  --font-sans: "Inter", system-ui, sans-serif;
+  --font-display: "Outfit", "Inter", system-ui, sans-serif;
+}
+
+@layer base {
+  body {
+    @apply bg-galaxy-950 text-galaxy-50 font-sans min-h-screen cursor-none overflow-x-hidden;
+    background-image: 
+      radial-gradient(circle at 20% 30%, rgba(124, 58, 237, 0.15) 0%, transparent 40%),
+      radial-gradient(circle at 80% 70%, rgba(192, 38, 211, 0.15) 0%, transparent 40%);
+  }
+
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background-image: 
+      radial-gradient(1px 1px at 10% 10%, #fff 100%, transparent),
+      radial-gradient(1px 1px at 20% 50%, #fff 100%, transparent),
+      radial-gradient(2px 2px at 40% 80%, #fff 100%, transparent),
+      radial-gradient(1px 1px at 60% 20%, #fff 100%, transparent),
+      radial-gradient(2px 2px at 80% 40%, #fff 100%, transparent),
+      radial-gradient(1px 1px at 90% 90%, #fff 100%, transparent);
+    background-size: 200px 200px;
+    opacity: 0.3;
+    z-index: -1;
+    animation: stars-twinkle 4s infinite ease-in-out;
+  }
+
+  .dark body {
+    @apply bg-galaxy-950 text-galaxy-50 cursor-none;
+  }
+
+  /* Hide cursor on interactive elements as well */
+  a, button, [role="button"], input, select, textarea, .cursor-pointer {
+    cursor: none !important;
+  }
+}
+
+@layer components {
+  .glass-card {
+    @apply bg-galaxy-900/40 backdrop-blur-xl border border-white/10 shadow-2xl rounded-3xl;
+  }
+
+  .dark .glass-card {
+    @apply bg-galaxy-950/60 backdrop-blur-xl border border-white/5 shadow-2xl rounded-3xl;
+  }
+
+  .btn-primary {
+    @apply bg-galaxy-600 hover:bg-galaxy-500 text-white font-bold py-4 px-8 rounded-2xl transition-all duration-500 shadow-[0_0_20px_rgba(124,158,237,0.3)] hover:shadow-[0_0_30px_rgba(124,58,237,0.5)] transform hover:-translate-y-1 active:scale-95 cursor-none;
+  }
+
+  .btn-secondary {
+    @apply bg-honey-500 hover:bg-honey-400 text-honey-950 font-bold py-4 px-8 rounded-2xl transition-all duration-500 shadow-[0_0_20px_rgba(245,158,11,0.3)] hover:shadow-[0_0_30px_rgba(245,158,11,0.5)] transform hover:-translate-y-1 active:scale-95 cursor-none;
+  }
+
+  /* Migration Bridges for Legacy Classes */
+  .status-badge {
+    @apply bg-white/30 backdrop-blur-md px-6 py-3 rounded-full border border-white/20;
+  }
+
+  .upload-container {
+    @apply flex justify-center bg-galaxy-900/20 backdrop-blur-2xl border-2 border-dashed border-galaxy-500/30 rounded-3xl p-12 cursor-none transition-all duration-500 hover:bg-galaxy-800/30 hover:border-galaxy-400/50 hover:-translate-y-2 shadow-inner;
+  }
+
+  .panel {
+    @apply bg-galaxy-900/30 backdrop-blur-2xl border border-white/10 shadow-2xl rounded-3xl p-8 transition-all duration-500 hover:-translate-y-2 hover:shadow-galaxy-500/10;
+  }
+}
+
+@keyframes stars-twinkle {
+  0%, 100% { opacity: 0.3; transform: scale(1); }
+  50% { opacity: 0.6; transform: scale(1.1); }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+.animate-float {
+  animation: float 4s infinite ease-in-out;
+}
+
+@keyframes spin-slow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.animate-spin-slow {
+  animation: spin-slow 8s linear infinite;
+}
+
+@keyframes pulse-slow {
+  0%, 100% { opacity: 0.5; transform: scale(1); }
+  50% { opacity: 0.8; transform: scale(1.05); }
+}
+
+.animate-pulse-slow {
+  animation: pulse-slow 6s infinite ease-in-out;
+}
+
+@keyframes wing-left {
+  0%, 100% { transform: rotate(0deg) skew(0deg); opacity: 0.4; }
+  50% { transform: rotate(-20deg) skew(-10deg); opacity: 0.8; }
+}
+
+@keyframes wing-right {
+  0%, 100% { transform: rotate(0deg) skew(0deg); opacity: 0.4; }
+  50% { transform: rotate(20deg) skew(10deg); opacity: 0.8; }
+}
+
+.animate-wing-left {
+  animation: wing-left 0.1s infinite ease-in-out;
+  transform-origin: 50px 45px;
+}
+
+.animate-wing-right {
+  animation: wing-right 0.1s infinite ease-in-out;
+  transform-origin: 50px 45px;
+}

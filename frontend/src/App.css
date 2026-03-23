@@ -1,0 +1,94 @@
+.app {
+  @apply max-w-[1400px] mx-auto px-5 py-10;
+}
+
+.header {
+  @apply flex justify-between items-start flex-wrap gap-5 mb-15;
+}
+
+.title-section h1 {
+  @apply text-[4rem] font-extrabold leading-none mb-2;
+  background: linear-gradient(45deg, var(--color-nature-900), var(--color-nature-600));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.title-section h2 {
+  @apply text-[2rem] font-semibold text-nature-900 mb-3;
+}
+
+.title-section p {
+  @apply text-[1.1rem] text-nature-600 max-w-[500px];
+}
+
+.badge {
+  @apply text-[0.95rem] font-semibold text-nature-900/80;
+}
+
+.badge.active {
+  @apply text-nature-900 font-bold;
+}
+
+.upload-content {
+  @apply text-center;
+}
+
+.upload-content svg {
+  @apply text-nature-600 mb-5;
+}
+
+.upload-content p {
+  @apply text-[1.3rem] text-nature-900 font-medium mb-2;
+}
+
+.results-grid {
+  @apply grid gap-6;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+}
+
+.panel h3 {
+  @apply text-[1.4rem] font-bold text-nature-900 mb-5;
+}
+
+.panel-image {
+  @apply w-full h-[200px] rounded-2xl overflow-hidden mb-4 bg-linear-to-br from-nature-50 to-nature-100 flex items-center justify-center text-nature-600 font-medium;
+}
+
+.panel-image img {
+  @apply w-full h-full object-cover;
+}
+
+.activate-placeholder {
+  @apply bg-linear-to-br from-nature-50 to-nature-50 !important;
+}
+
+.metrics {
+  @apply flex flex-col gap-4 mb-4;
+}
+
+.metric {
+  @apply flex flex-col text-center;
+}
+
+.metric-value {
+  @apply text-[2rem] font-extrabold text-nature-900 leading-none;
+}
+
+.metric-label {
+  @apply text-[0.9rem] text-nature-600 uppercase tracking-widest;
+}
+
+.panel p {
+  @apply text-nature-600 text-[0.95rem] text-center;
+}
+
+.hidden-canvas {
+  @apply hidden;
+}
+
+@media (max-width: 768px) {
+  .title-section h1 { @apply text-[2.5rem]; }
+  .title-section h2 { @apply text-[1.5rem]; }
+  .results-grid { @apply grid-cols-1; }
+}
